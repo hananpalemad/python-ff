@@ -1,13 +1,13 @@
 import axios from 'axios'
 
-const API_URL = 'http://localhost:8000/api'
+const API_URL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api`
 
 export interface Post {
     id: number
     title: string
     content: string
     image: string | null
-    image_url: string | null  // Added for full URL
+    image_url: string | null
     category: string
     created_at: string
     user: {
