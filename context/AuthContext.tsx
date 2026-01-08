@@ -31,7 +31,8 @@ interface AuthProviderProps {
     children: ReactNode
 }
 
-const API_URL = 'http://localhost:8000/api'
+const API_URL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api`
+
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [user, setUser] = useState<User | null>(null)

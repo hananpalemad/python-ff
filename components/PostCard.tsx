@@ -33,7 +33,8 @@ const PostCard: React.FC<PostCardProps> = ({ post, onLike, onDelete, onEdit }) =
         if (post.image) {
             // Ensure the path starts with /
             const imagePath = post.image.startsWith('/') ? post.image : `/${post.image}`
-            return `http://localhost:8000${imagePath}`
+            return `${process.env.NEXT_PUBLIC_API_BASE_URL}${imagePath}`
+
         }
         return null
     }
